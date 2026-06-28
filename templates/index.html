@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SheepSee — подсчёт овец</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>SheepSee</h1>
+            <p class="subtitle">Автоматический подсчёт овец на пастбище</p>
+        </header>
+
+        <main>
+            <section class="card upload-section">
+                <h2>Загрузка фотографии</h2>
+                <form id="upload-form" enctype="multipart/form-data">
+                    <div class="file-input-wrapper">
+                        <label for="photo" class="file-label">Выбрать файл</label>
+                        <input type="file" id="photo" name="photo" accept=".jpg,.jpeg,.jfif,.png,.webp,image/jpeg,image/png,image/webp">
+                        <span id="file-name" class="file-name">Файл не выбран</span>
+                    </div>
+                    <p class="hint">Форматы: JPG, JPEG, JFIF, PNG, WebP. Максимум 10 МБ.</p>
+                    <button type="submit" id="submit-btn" class="btn-primary">Подсчитать овец</button>
+                    <p id="status" class="status" aria-live="polite"></p>
+                </form>
+            </section>
+
+            <section id="result-section" class="card result-section hidden">
+                <h2>Результат</h2>
+                <p class="result-filename">
+                    <span class="label">Исходный файл:</span>
+                    <span id="result-filename"></span>
+                </p>
+                <p class="result-count" id="result-count"></p>
+                <p class="result-time">
+                    <span class="label">Время обработки:</span>
+                    <span id="result-time"></span> с
+                </p>
+                <div class="result-image-wrapper">
+                    <img id="result-image" src="" alt="Обработанное изображение с рамками вокруг овец">
+                </div>
+            </section>
+
+            <section class="card history-section">
+                <h2>История обработок</h2>
+                <p class="hint">Последние 20 записей</p>
+                <div id="history-loading" class="history-loading">Загрузка истории...</div>
+                <div id="history-empty" class="history-empty hidden">История пуста. Загрузите первое фото.</div>
+                <div class="history-table-wrapper">
+                    <table id="history-table" class="history-table hidden">
+                        <thead>
+                            <tr>
+                                <th>Дата и время</th>
+                                <th>Исходный файл</th>
+                                <th>Овец</th>
+                                <th>Время, с</th>
+                                <th>Результат</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-body"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
